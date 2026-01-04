@@ -1,0 +1,15 @@
+﻿services:
+  db:
+    image: postgres:16
+    container_name: ecommerce_lite_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ecommerce_lite
+    ports:
+      - "5432:5432"
+    volumes:
+      - ecommerce_lite_pg:/var/lib/postgresql/data
+
+volumes:
+  ecommerce_lite_pg:
